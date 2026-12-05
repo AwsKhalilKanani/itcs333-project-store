@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login — Campus Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
+    main { padding: 24px; max-width: 360px; }
+    label { display: block; margin-top: 12px; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 8px 16px; }
+    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
+      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
+    .msg { margin-top: 12px; }
+    #logged-in { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Campus Marketplace</h1>
+    <nav><a href="/index.html">Home</a> | <a href="/auth/register.html">Register</a></nav>
+  </header>
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+
+    <section id="logged-out">
+      <h2>Login</h2>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+
+    <section id="logged-in">
+      <h2>Welcome, <span id="who"></span></h2>
+      <button id="logout-btn">Log out</button>
+    </section>
+
+    <p id="msg" class="msg"></p>
+  </main>
+  <script src="../app.js"></script>
+  <script>
+    function showUser(user) {
+      document.getElementById('who').textContent = user.username;
+      document.getElementById('logged-in').style.display = 'block';
+      document.getElementById('logged-out').style.display = 'none';
+    }
+
+    function showForm() {
+      document.getElementById('logged-in').style.display = 'none';
+      document.getElementById('logged-out').style.display = 'block';
+    }
+
+    async function checkSession() {
+      const res = await apiFetch('/api/auth/me');
+      if (res && res.status === 200) {
+        showUser(await res.json());
+      } else {
+        showForm();
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('msg');
+      const res = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value
+        })
+      });
+      if (!res) return;
+      const body = await res.json();
+      if (res.status === 200) {
+        msg.textContent = '';
+        showUser(body);
+      } else if (res.status === 401) {
+        msg.textContent = 'Wrong username or password.';
+      } else {
+        msg.textContent = 'Error: ' + (body.error || res.status);
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      const res = await apiFetch('/api/auth/logout', { method: 'POST' });
+      if (!res) return;
+      document.getElementById('msg').textContent = 'You have logged out.';
+      showForm();
+    });
+
+    checkSession();
+  </script>
+</body>
+</html>
