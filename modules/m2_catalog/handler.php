@@ -51,6 +51,19 @@ send_json(200, $product);           //send item data by "JOSN" format
 }
 
 
+
+// GET: All categories
+if ($method === 'GET' && $rest === '/categories') {     //if is GET //user need sow the categories (التصنيفات)
+
+    $stmt = $pdo->prepare('SELECT id, name FROM categories ORDER BY id');
+    //reade SQL requset    
+
+    $stmt->execute();                        //do requset
+    $categories = $stmt->fetchAll();         //giv all categories (التصنيفات)
+    send_json(200, ['data' => $categories]);    // send all categories (التصنيفات) by "JOSN" format
+}
+
+
 send_error(404, 'NOT_FOUND'); // return 404 if the requested route is not found
 
 
