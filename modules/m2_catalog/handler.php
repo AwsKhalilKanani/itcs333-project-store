@@ -26,6 +26,26 @@ if ($method === 'GET' && $rest === '/products') {  // if is GET , and user need 
 
     }
 
+
+
+
+// GET: Single product
+if ($method === 'GET' && preg_match('#^/products/(\d+)$#', $rest, $matches)) {
+    // if is GET      and Checking path shape and get number for item [ --- ]
+
+    $id = (int) $matches[1];        // giv number and conver to integer
+    $stmt = $pdo->prepare('SELECT id, category_id, name, price, stock FROM products WHERE id = ?');
+           //reade SQL requset        
+    $stmt->execute([$id]);  // do by id 
+
+    $product = $stmt->fetch();      //giv one line from databes
+
+    if ($product !== false) {       //if have the item
+        send_json(200, $product);   //send item data by "JOSN" format
+    }
+}
+
+
 send_error(404, 'NOT_FOUND'); // return 404 if the requested route is not found
 
 
