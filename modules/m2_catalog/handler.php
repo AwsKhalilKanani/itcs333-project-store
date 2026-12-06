@@ -40,9 +40,14 @@ if ($method === 'GET' && preg_match('#^/products/(\d+)$#', $rest, $matches)) {
 
     $product = $stmt->fetch();      //giv one line from databes
 
-    if ($product !== false) {       //if have the item
-        send_json(200, $product);   //send item data by "JOSN" format
-    }
+
+
+    if ($product === false) {       //if not have the item
+    send_error(404, 'NOT_FOUND');   //send not find 404
+}
+
+send_json(200, $product);           //send item data by "JOSN" format
+
 }
 
 
