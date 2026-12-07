@@ -14,6 +14,17 @@ $method = http_method();                    //to know is GET or POST ?
 $pdo = db();                                //to connect whit databas
 
 
+function format_product(array $product): array //function for (تنسيق) data
+{                       //giv array have ($product) data of item
+    return ['id' => (int) $product['id'],'category_id' => (int) $product['category_id'],
+        'name' => (string) $product['name'],'price' => (float) $product['price'],
+        'stock' => (int) $product['stock']  ];
+        //conver data to int str ....
+}
+
+
+
+
 // GET: All products
 if ($method === 'GET' && $rest === '/products') {  // if is GET , and user need know all item 
 
@@ -47,6 +58,8 @@ if ($method === 'GET' && $rest === '/products') {  // if is GET , and user need 
 
     $products = $stmt->fetchAll();  //giv all output and save in products
 
+    $products = array_map('format_product', $products); //call funcion for change to int str .....
+
     send_json(200, ['data' => $products]);      // send all item in "JOSN" foramt whit code 200 
 
     }
@@ -71,7 +84,8 @@ if ($method === 'GET' && preg_match('#^/products/(\d+)$#', $rest, $matches)) {
     send_error(404, 'NOT_FOUND');   //send not find 404
 }
 
-send_json(200, $product);           //send item data by "JOSN" format
+send_json(200, format_product($product));          //send one item data by "JOSN" format
+                                                    //if have one item 
 
 }
 
@@ -85,6 +99,14 @@ if ($method === 'GET' && $rest === '/categories') {     //if is GET //user need 
 
     $stmt->execute();                        //do requset
     $categories = $stmt->fetchAll();         //giv all categories (التصنيفات)
+
+    foreach ($categories as &$category) {   //go to (move) all category  //go to categories and edit
+    $category['id'] = (int) $category['id'];$category['name'] = (string) $category['name'];
+    //cange int str .....                                                 
+        }
+
+unset($category);   //romeve set mack (un-mark)
+
     send_json(200, ['data' => $categories]);    // send all categories (التصنيفات) by "JOSN" format
 }
 
