@@ -17,9 +17,27 @@ $pdo = db();                                //to connect whit databas
 // GET: All products
 if ($method === 'GET' && $rest === '/products') {  // if is GET , and user need know all item 
 
-    $stmt = $pdo->prepare('SELECT id, category_id, name, price, stock FROM products ORDER BY id');
-    // تجهيز SQL requset  // columns we whant sow from databas   // data in table products  //order
-    $stmt->execute();               //do SQL requset
+
+    
+    $sql = 'SELECT id, category_id, name, price, stock FROM products WHERE 1=1';
+    //storage SQL requset in sql                                          //true
+    $args = [];     //Create the empty array 
+
+
+        //if Search word in link        //and is string    //and not empty
+    if (isset($_GET['q']) && is_string($_GET['q']) && $_GET['q'] !== '') {
+
+        $sql .= ' AND name LIKE ?';         //add new text to the SQL    // Search the word have this word
+        $args[] = '%' . $_GET['q'] . '%';   //add word find to array    
+    }               //bofer          //after
+
+    $sql .= ' ORDER BY id'; //order 
+
+    $stmt = $pdo->prepare($sql); //reade(تجهيز) SQL requset 
+    $stmt->execute($args);         //do sql by array in the array
+    
+
+
     $products = $stmt->fetchAll();  //giv all output and save in products
 
     send_json(200, ['data' => $products]);      // send all item in "JOSN" foramt whit code 200 
