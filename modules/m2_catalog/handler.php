@@ -23,6 +23,13 @@ if ($method === 'GET' && $rest === '/products') {  // if is GET , and user need 
     //storage SQL requset in sql                                          //true
     $args = [];     //Create the empty array 
 
+    if (isset($_GET['category_id']) && is_numeric($_GET['category_id'])) {
+    //cheeck if have category_id(رثم التصنيف) in the link   //cheeck the category_id is number
+
+    $sql .= ' AND category_id = ?'; // add ner rule for SQL requset and select itme for this category
+    $args[] = (int) $_GET['category_id'];   //conver to integer  // add number of category to old arry
+}
+
 
         //if Search word in link        //and is string    //and not empty
     if (isset($_GET['q']) && is_string($_GET['q']) && $_GET['q'] !== '') {
