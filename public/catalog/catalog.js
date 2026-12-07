@@ -1,5 +1,7 @@
 async function loadCatalogProducts() {  //function can wait Server response.
 
+    hideBanner();// Hide the old error message
+
     const search = document.getElementById('search').value;     //giv world search by 
     const category = document.getElementById('category').value; //giv category_NO search by 
 
@@ -50,6 +52,9 @@ async function loadCatalogProducts() {  //function can wait Server response.
 
 async function loadProductDetails(id) {         //A function  receives the item number.
 
+    hideBanner();// Hide the old error message
+
+
     const response = await apiFetch('/api/catalog/products/' + id); //Create a link for the item .
 
     if (!response) {  //if not have response -->stop
@@ -77,6 +82,8 @@ async function loadProductDetails(id) {         //A function  receives the item 
 
 
 async function loadCatalogCategories() {        //function to retrieve(giv) all categories.
+    hideBanner();// Hide the old error message
+
 
     const response = await apiFetch('/api/catalog/categories'); //The API link for the categories.
 
@@ -111,7 +118,7 @@ async function loadCatalogCategories() {        //function to retrieve(giv) all 
 document.addEventListener('DOMContentLoaded', loadCatalogProducts);
 // Run the function after the HTML is loaded
 
-
+    
 
 document.addEventListener('DOMContentLoaded', function () {
             //stop auto show , to no repeate
