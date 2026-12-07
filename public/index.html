@@ -1,31 +1,54 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Marketplace</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; }
-    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
-    main { padding: 24px; }
-    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
-      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
-    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog - Campus Marketplace</title>
 </head>
+
 <body>
-  <header>
-    <h1>Campus Marketplace</h1>
-    <nav id="nav"></nav>
-  </header>
-  <main>
-    <div id="error-banner" class="error-banner" role="alert"></div>
-    <section id="app">
-      <h2>Products</h2>
-      <div id="product-list" class="products"></div>
-    </section>
-  </main>
-  <script src="app.js"></script>
+
+    <header>
+        <h1>Campus Marketplace</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/catalog/">Catalog</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2>Product Catalog</h2>
+
+        <div id="error-banner" role="alert" style="display: none;"></div>
+
+        <section>
+            <label for="search">Search Products:</label>
+            <input type="search" id="search" placeholder="Search by name">
+
+            <label for="category">Category:</label>
+
+            <select id="category">
+                <option value="">All Categories</option>
+            </select>
+
+            <button type="button" id="search-button">Search</button>
+        </section>
+
+        <section id="product-list">
+        </section>
+
+        <section id="product-details">
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ITCS333 - Campus Marketplace</p>
+    </footer>
+
 </body>
 </html>
