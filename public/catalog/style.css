@@ -1,0 +1,96 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #F3F7F4;
+    color: #333;
+
+    min-height: 100vh;  /*  to by in full page */
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #296b79;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0 0 15px;
+}
+
+nav a {
+    color: rgb(255, 215, 175);
+    text-decoration: none;/* line under link _______ */
+    margin-right: 20px;
+}
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    box-sizing: border-box;/*  includ inside whit size*/
+    margin: 30px auto;
+    padding: 20px;
+    flex: 1;        /*  to by in botton page */
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+input, select, button {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+button {
+    background-color: #28664F;
+    color: white;
+    cursor: pointer; /* Change mouse cursor to a hand */
+}
+
+button:hover {
+    background-color: #296b79;
+}
+
+#product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+#product-details:empty {
+    display: none;
+}
+
+#product-details:not(:empty) {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+#error-banner {
+    background-color: #ffe5e5;
+    color: #a00000;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #296b79;
+    color: white;
+}

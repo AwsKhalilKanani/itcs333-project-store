@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- set size to display size -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog - Campus Marketplace</title>
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Campus Marketplace</h1>
+
+        <nav><!-- for link-->
+            <a href="/">Home</a>
+            <a href="/catalog/">Catalog</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2>Product Catalog</h2>
+
+        <!-- for error massage                      hidden error amssage now -->
+        <div id="error-banner" role="alert" style="display: none;"></div>
+
+        <section>
+            <label for="search">search products:</label>
+            <input type="search" id="search" placeholder="search by name">
+
+            <br/>
+
+            <label for="category">category:</label>
+
+            <select id="category">
+                <option value="" >All categories</option>
+            </select>
+
+            <button type="button" id="search-button">Search</button>
+        </section>
+
+        <section id="product-list"><!-- Where to display the item. -->
+        </section>
+
+        <section id="product-details"></section><!-- Where to display the deitel item. -->
+        
+
+    </main>
+
+    <footer>
+        <p>&copy; ITCS333 - Campus Marketplace</p>
+    </footer>
+
+
+
+    <script src="/app.js"></script>
+    <script src="catalog.js"></script>
+
+</body>
+</html>

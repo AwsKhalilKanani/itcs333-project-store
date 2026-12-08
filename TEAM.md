@@ -3,7 +3,8 @@
 ## Members & module allocation
 | Student ID | Name | Module(s) owned |
 |---|---|---|
-| 202302891 | Aws Khalil Kanani | m1_auth || 20XXXXXX |  | m2_catalog |
+| 202302891 | Aws Khalil Kanani | m1_auth |
+| 202104610 | Ali Jaber Ateya   | m2_catalog |
 | 20XXXXXX |  | m3_cart |
 | 20XXXXXX |  | m4_orders |
 | 20XXXXXX |  | m5_admin |
