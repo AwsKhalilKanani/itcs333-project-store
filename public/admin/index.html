@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Campus Marketplace</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header>
+    <h1>Campus Marketplace</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/catalog/">Catalog</a>
+      <a href="/cart/">Cart</a>
+      <a href="/orders/">Orders</a>
+      <a href="/admin/" id="admin-link" hidden aria-current="page">Admin</a>
+    </nav>
+    <div class="account">
+      <span id="username"></span>
+      <a id="login-link" href="/auth/login.html" hidden>Log in</a>
+      <button id="logout-button" class="plain small" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>Admin</h2>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <div id="message" class="message" role="status" hidden></div>
+
+    <section id="login-needed" class="panel" hidden>
+      <p>Please log in to see this page.</p>
+      <a class="button" href="/auth/login.html">Log in</a>
+    </section>
+
+    <section id="not-admin" class="panel" hidden>
+      <p class="empty">This page is for admins only.</p>
+    </section>
+
+    <div id="content" hidden>
+      <section class="panel">
+        <h3 id="form-title">Add a product</h3>
+        <form id="product-form" novalidate>
+          <div class="form-row">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" maxlength="100">
+              <span id="name-error" class="field-error"></span>
+            </div>
+            <div>
+              <label for="category_id">Category</label>
+              <select id="category_id"></select>
+              <span id="category_id-error" class="field-error"></span>
+            </div>
+            <div>
+              <label for="price">Price ($)</label>
+              <input id="price" type="number" min="0" step="0.01">
+              <span id="price-error" class="field-error"></span>
+            </div>
+            <div>
+              <label for="stock">Stock</label>
+              <input id="stock" type="number" min="0" step="1">
+              <span id="stock-error" class="field-error"></span>
+            </div>
+          </div>
+          <button id="save-button" type="submit">Add product</button>
+          <button id="cancel-button" class="plain" type="button" hidden>Cancel</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h3>Products</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th class="number">Price</th>
+                <th class="number">Stock</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="product-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Sales report</h3>
+        <p id="no-sales" class="empty" hidden>No orders yet.</p>
+        <div id="sales" hidden>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer ID</th>
+                  <th>Date</th>
+                  <th class="number">Total</th>
+                </tr>
+              </thead>
+              <tbody id="sales-rows"></tbody>
+            </table>
+          </div>
+          <div class="total">
+            <span>Revenue: <strong id="revenue"></strong></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>ITCS333 - Campus Marketplace</footer>
+
+  <script src="/app.js"></script>
+  <script src="/site.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+/* Shared styles for the cart, orders and admin pages.
+   Colours match the catalog page so the site looks like one product. */
+
+:root {
+  --teal: #296b79;
+  --green: #28664f;
+  --red: #a00000;
+  --background: #f3f7f4;
+  --text: #333;
+  --muted: #5f6b68;
+  --line: #dde3e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* The hidden attribute must win over any display rule below. */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Header and footer ---------- */
+
+header {
+  background: var(--teal);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+header a:hover,
+header a[aria-current="page"] {
+  border-bottom: 2px solid white;
+}
+
+.account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+footer {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h2 {
+  margin: 0 0 16px;
+}
+
+h3 {
+  margin: 0 0 12px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Forms and buttons ---------- */
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #b9c4bf;
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.field-error {
+  color: var(--red);
+  font-size: 13px;
+}
+
+button,
+.button {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--green);
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.plain {
+  background: white;
+  color: var(--green);
+}
+
+button.plain:hover {
+  background: var(--background);
+}
+
+button.danger {
+  background: white;
+  color: var(--red);
+  border-color: var(--red);
+}
+
+button.danger:hover {
+  background: #fff1f1;
+}
+
+button.small {
+  padding: 5px 11px;
+  font-size: 14px;
+}
+
+/* ---------- Tables ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: normal;
+}
+
+th.number,
+td.number {
+  text-align: right;
+}
+
+/* Extra space after a right-aligned number so columns do not touch. */
+.number + th,
+.number + td {
+  padding-left: 24px;
+}
+
+td.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Totals and messages ---------- */
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.total button {
+  font-size: 16px;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.message,
+.error-banner {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+}
+
+.message {
+  background: #e3f1e9;
+  color: #1d4d3b;
+}
+
+.message.error,
+.error-banner {
+  background: #ffe5e5;
+  color: var(--red);
+}
+
+/* app.js shows this banner when a module is unavailable. */
+.error-banner {
+  display: none;
+}
