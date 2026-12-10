@@ -5,9 +5,9 @@
 |---|---|---|
 | 202302891 | Aws Khalil Kanani | m1_auth |
 | 202104610 | Ali Jaber Ateya   | m2_catalog |
-| 20XXXXXX |  | m3_cart |
+| 202403582 | Alhasan Ali Abdulla | m3_cart |
 | 20XXXXXX |  | m4_orders |
-| 20XXXXXX |  | m5_admin |
+| 202403582 | Alhasan Ali Abdulla | m5_admin |
 
 ## Weekly contribution log (optional)
 | Week | Student | What I did (module, files, PRs) |
@@ -15,5 +15,5 @@
 | 4 |  |  |
 | 6 |  |  |
 | 10 |  |  |
-| 13 |  |  |
+| 13 | Alhasan Ali Abdulla | m3_cart, m5_admin: implemented cart endpoints (list/add/update/delete, per-user) and admin product CRUD + sales report with admin_log and 409 PRODUCT_IN_USE; files: modules/m3_cart/handler.php, modules/m5_admin/handler.php; PR: #2 |
 
