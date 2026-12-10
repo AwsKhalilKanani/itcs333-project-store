@@ -4,7 +4,7 @@
 | Student ID | Name | Module(s) owned |
 |---|---|---|
 | 202302891 | Aws Khalil Kanani | m1_auth |
-| 20XXXXXX |  | m2_catalog |
+| 202104610 | Ali Jaber Ateya   | m2_catalog |
 | 202403582 | Alhasan Ali Abdulla | m3_cart |
 | 20XXXXXX |  | m4_orders |
 | 202403582 | Alhasan Ali Abdulla | m5_admin |
